@@ -6,7 +6,7 @@ items:
     name: BorgDock
     kind: Desktop app
     url: https://borgdock.dev/
-    repo: borght-dev/BorgDock
+    release_repo: borght-dev/BorgDock
     summary: "I built BorgDock because I kept losing track of my pull requests. It keeps PRs, CI results, reviews, Azure DevOps work items and worktrees in one desktop app."
     # Fallback when the GitHub API is unreachable at build time.
     release:
@@ -42,9 +42,15 @@ items:
     url: https://borght.dev/restrol/
     summary: "Tracks how much filament is left on each spool, and checks which leftover is enough for the next print."
 
-  - id: hans
-    name: hans
-    kind: Family assistant
-    status: Private family test
-    url: https://borght.dev/hans/
-    summary: "Shared tasks, calendars and shopping lists for our family, on iPhone, iPad and Apple Watch."
+  - id: borght-reclaim
+    name: Borght Reclaim
+    kind: Windows tool
+    status: Open source
+    url: https://github.com/borght-dev/borght-reclaim
+    summary: "Shows what fills a dev drive and removes what you can get back: build output, node_modules, caches and finished worktrees. It checks for running processes, recent edits and unpushed commits first, so active work stays put. Written in Rust."
+
+  - id: borght-image-viewer
+    name: Borght Image Viewer
+    kind: Windows tool
+    status: Private for now
+    summary: "A small, fast image viewer for Windows 11 in C++ with Win32, WIC and Direct2D. The image decodes on a worker thread, so the window never stalls."

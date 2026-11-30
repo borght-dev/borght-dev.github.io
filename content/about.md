@@ -53,6 +53,7 @@ stack:
   - { name: "Kubernetes",  level: "often" }
   - { name: "Tauri",       level: "side"  }
   - { name: "Rust",        level: "side"  }
+  - { name: "C++",         level: "side"  }
   - { name: "SwiftUI",     level: "side"  }
   - { name: "ESP32",       level: "side"  }
   - { name: "Claude Code", level: "daily" }

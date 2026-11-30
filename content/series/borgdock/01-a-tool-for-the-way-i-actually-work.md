@@ -35,5 +35,5 @@ The cost? Around two months of evenings and weekends. A WPF version thrown away.
 
 I also genuinely don't know whether the tool scales past me. It's opinionated to my workflow. A few colleagues use it and seem fine, but I haven't watched anyone else use it long enough to know whether the ergonomics translate.
 
-But I'm having fun building this thing out, and it's my first experience of developing my own product. I've learned a lot in the process — I even spent some time creating [the first BorgDock website](https://borgdock.koenvdborght.nl).
+But I'm having fun building this thing out, and it's my first experience of developing my own product. I've learned a lot in the process — I even spent some time creating [the first BorgDock website](https://borgdock.dev).
 

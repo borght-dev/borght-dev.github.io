@@ -108,7 +108,13 @@ export const commands = [
         about: '/about/',
         posts: '/posts/',
         series: '/series/',
-        borgdock: 'https://borgdock.koenvdborght.nl/',
+        projects: 'https://borght.dev/',
+        borgdock: 'https://borgdock.dev/',
+        glyphkin: 'https://borght.dev/glyphkin/',
+        klink: 'https://klinksudoku.com/',
+        'klink-goods-sort': 'https://klinksorting.borght.dev/',
+        restrol: 'https://borght.dev/restrol/',
+        reclaim: 'https://github.com/borght-dev/borght-reclaim',
       };
       if (Object.prototype.hasOwnProperty.call(map, key)) {
         return ctx.navigate(map[key]);

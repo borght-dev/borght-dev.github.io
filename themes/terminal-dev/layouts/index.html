@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{- $posts := first 4 (partial "published-writing.html" .) -}}
-{{- $borgdock := site.Data.borgdock -}}
+{{- $projects := site.Data.projects -}}
 <main>
   <header class="hero">
     <div class="hero-inner">
@@ -31,17 +31,30 @@
         <a href="/about/">More about my work <span aria-hidden="true">→</span></a>
       </div>
     </div>
+  </section>
+
+  <section class="home-section" id="projects" aria-labelledby="projects-heading">
+    <div class="home-section-heading">
+      <h2 class="home-section-title" id="projects-heading">Things I'm building</h2>
+      <a href="{{ $projects.showcase }}">borght.dev <span aria-hidden="true">↗</span></a>
+    </div>
+    {{ range $project := $projects.items }}
     <div class="home-work-row">
       <div>
-        <span class="home-label">Personal project</span>
-        <h3><a href="{{ $borgdock.url }}">BorgDock <span aria-hidden="true">↗</span></a></h3>
+        <span class="home-label">{{ .kind }}</span>
+        <h3>{{ with .url }}<a href="{{ . }}">{{ $project.name }} <span aria-hidden="true">↗</span></a>{{ else }}{{ .name }}{{ end }}</h3>
+        {{ with .status }}<span class="home-status">{{ . }}</span>{{ end }}
       </div>
       <div class="home-work-body">
-        <p>I built BorgDock because I kept losing track of my pull requests. It puts CI results, reviews, and Azure DevOps work items in a desktop app.</p>
-        <a href="{{ $borgdock.release_url }}">{{ $borgdock.version }} release notes <span aria-hidden="true">↗</span></a>
-        <span class="home-release-date">{{ time.Format "2006-01-02" $borgdock.released }}</span>
+        <p>{{ .summary }}</p>
+        {{ if .release_repo }}
+          {{- $release := partial "latest-release.html" . -}}
+          <a href="{{ $release.url }}">{{ $release.version }} release notes <span aria-hidden="true">↗</span></a>
+          <span class="home-release-date">{{ time.Format "2006-01-02" $release.released }}</span>
+        {{ end }}
       </div>
     </div>
+    {{ end }}
   </section>
 
   <section class="home-section" aria-labelledby="writing-heading">

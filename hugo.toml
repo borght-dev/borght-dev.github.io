@@ -7,6 +7,10 @@ disableKinds = ["taxonomy"]
 [caches]
   [caches.images]
     dir = ':cacheDir/images'
+  # Remote fetches (latest BorgDock release) must not stay cached across CI builds.
+  [caches.getresource]
+    dir = ':cacheDir/:project'
+    maxAge = '1h'
 
 [taxonomies]
   tag = "tags"
@@ -18,7 +22,7 @@ disableKinds = ["taxonomy"]
 
 [params]
   author = "Koen van der Borght"
-  description = "Senior developer and tech lead at Gomocha. Building FSP Horizon and BorgDock, and writing about .NET, developer tools, and working with AI."
+  description = "Senior developer and tech lead at Gomocha. Building FSP Horizon at work and BorgDock, Glyphkin and Klink on the side, and writing about .NET, developer tools, and working with AI."
   ShowReadingTime = true
   ShowSystemStatus = false
   ShowShareButtons = false
@@ -79,7 +83,7 @@ disableKinds = ["taxonomy"]
 [params.social]
   title = "Koen van der Borght"
   image = "images/og-preview.png"
-  description = "Senior developer and tech lead at Gomocha. Building FSP Horizon and BorgDock, and writing about .NET, developer tools, and working with AI."
+  description = "Senior developer and tech lead at Gomocha. Building FSP Horizon at work and BorgDock, Glyphkin and Klink on the side, and writing about .NET, developer tools, and working with AI."
   type = "website"
 
 # [pagination]

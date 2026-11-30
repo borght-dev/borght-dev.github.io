@@ -1,0 +1,12 @@
+{{- /* Latest GitHub release of a project, falling back to its data entry when the API is unreachable. */ -}}
+{{- $project := . -}}
+{{- $release := dict "version" $project.release.version "released" (time.AsTime $project.release.released) "url" $project.release.url -}}
+{{- with try (resources.GetRemote (printf "https://api.github.com/repos/%s/releases/latest" $project.release_repo)) -}}
+  {{- with .Err -}}
+    {{- warnf "latest-release: %s" . -}}
+  {{- else with .Value -}}
+    {{- $latest := . | transform.Unmarshal -}}
+    {{- $release = dict "version" $latest.tag_name "released" (time.AsTime $latest.published_at) "url" $latest.html_url -}}
+  {{- end -}}
+{{- end -}}
+{{- return $release -}}

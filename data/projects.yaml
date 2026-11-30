@@ -1,0 +1,50 @@
+# Personal projects, in the same order as https://borght.dev.
+# borght.dev is the showcase; this site links to it and to each project's own page.
+showcase: https://borght.dev/
+items:
+  - id: borgdock
+    name: BorgDock
+    kind: Desktop app
+    url: https://borgdock.dev/
+    repo: borght-dev/BorgDock
+    summary: "I built BorgDock because I kept losing track of my pull requests. It keeps PRs, CI results, reviews, Azure DevOps work items and worktrees in one desktop app."
+    # Fallback when the GitHub API is unreachable at build time.
+    release:
+      version: v4.18.0
+      released: 2026-11-29
+      url: https://github.com/borght-dev/BorgDock/releases/tag/v4.18.0
+
+  - id: glyphkin
+    name: Glyphkin
+    kind: Hardware + software
+    status: In development
+    url: https://borght.dev/glyphkin/
+    summary: "A small ESP32 screen on my desk that shows which coding agents are running or waiting on me, across machines. When nothing needs me, it shows a pixel face. I'm designing the enclosure for the 3D printer."
+
+  - id: klink-sudoku
+    name: Klink Sudoku
+    kind: Puzzle game
+    status: On the App Store
+    url: https://klinksudoku.com/
+    summary: "Sudoku without ads, and a robot to rebuild. Every solved puzzle earns scrap to fix up Klink. On iPhone, iPad and Mac, with Android on the way."
+
+  - id: klink-goods-sort
+    name: "Klink: Goods Sort"
+    kind: Puzzle game
+    status: Coming to iPhone
+    url: https://klinksorting.borght.dev/
+    summary: "The second Klink game. Put three matching products on one shelf, clear the cabinet, and spend the scrap on new parts for Klink."
+
+  - id: restrol
+    name: Restrol
+    kind: iPhone app
+    status: In development
+    url: https://borght.dev/restrol/
+    summary: "Tracks how much filament is left on each spool, and checks which leftover is enough for the next print."
+
+  - id: hans
+    name: hans
+    kind: Family assistant
+    status: Private family test
+    url: https://borght.dev/hans/
+    summary: "Shared tasks, calendars and shopping lists for our family, on iPhone, iPad and Apple Watch."

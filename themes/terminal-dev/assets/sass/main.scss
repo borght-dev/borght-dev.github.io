@@ -279,6 +279,8 @@ h1.headline {
 .home-work-body p { color: var(--ink-soft); line-height: 1.8; margin-bottom: var(--s-3); }
 .home-work-body > a { font-size: 13px; }
 .home-release-date { display: block; font-size: 12px; margin-top: var(--s-2); color: var(--ink-soft); }
+.home-status { display: inline-block; margin-top: var(--s-2); font-size: 11px; color: var(--accent); }
+.home-status::before { content: '● '; }
 .home-writing { margin-top: var(--s-6); }
 .home-post { display: grid; grid-template-columns: 96px 1fr 95px 16px; align-items: baseline; gap: var(--s-6); padding: var(--s-6) 0; border-top: 1px solid var(--rule-hard); color: var(--ink); }
 .home-post h3 { font-size: 15px; font-weight: 500; line-height: 1.7; }

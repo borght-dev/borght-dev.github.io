@@ -33,6 +33,9 @@ highlights:
     title: "Workspace Designer"
     summary: "Rebuilt the workspace editor, including layout controls, visibility rules, and checks for conflicting edits. Added Playwright tests and removed the old implementation after cutover."
   - period: "2026"
+    title: "Vera"
+    summary: "Set up an agent that coordinates Claude and Codex to investigate bugs, open pull requests, and strengthen end-to-end tests. Anyone at Gomocha can ask Vera questions about the platform in Teams."
+  - period: "2026"
     title: "Automated test and security fixes"
     summary: "Built scheduled agents that investigate failing E2E tests and security alerts, verify fixes, and open PRs. A follow-up loop handles CI failures and review comments."
   - period: "2026"
@@ -46,12 +49,12 @@ stack:
   - { group: "Frontend", tools: "TypeScript, React, Playwright" }
   - { group: "Infrastructure", tools: "Azure, Kubernetes" }
   - { group: "Side projects", tools: "Tauri, Rust, C++, SwiftUI, ESP32" }
-  - { group: "Coding agents", tools: "Claude Code, Codex" }
+  - { group: "Development tools", tools: "T3 Code, Claude Code, Codex" }
 certifications:
   - { name: "Professional Scrum Master II", date: "2024-09-02", short: "PSM II" }
   - { name: "Professional Scrum Master I", date: "2024-02-12", short: "PSM I" }
 offTheClockBlocks:
   - "Movie nights with my wife Selina. Usually Marvel or Harry Potter."
   - "Dad to Niya."
-  - "Mechanical keyboards: an Ergodox with Gateron Browns and a Keychron Q1 with Zealios 67g."
+  - "Mechanical keyboards. I’ve been tweaking the QMK layout for my NuPhy Air75 V2."
 ---

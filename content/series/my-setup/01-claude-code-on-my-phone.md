@@ -5,9 +5,11 @@ seriesId: my-setup
 episode: 1
 draft: false
 tags: [claude-code, mobile, tailscale, tmux, termius]
-teaser: "I use a terminal on my phone and a Mac mini at home. If I lose the connection, the session keeps running."
-summary: How I run native Claude Code from my phone via Tailscale, Termius, and tmux into my Mac Mini. The Happy app was the wrapper that pushed me to roll my own.
+teaser: "I used a terminal on my phone and a Mac mini at home. If I lost the connection, the session kept running."
+summary: How I ran Claude Code from my phone using Tailscale, Termius, and tmux on my Mac mini.
 ---
+
+> **December 2026 update.** I now use [T3 Code and BorgDock Review on my phone](/uses/). Here’s how I did it in May.
 
 For a few months I'd been running Claude Code from my phone via [Happy](https://happy.engineering/), a mobile client that wraps CC over an MCP relay. It mostly worked, until it didn't.
 

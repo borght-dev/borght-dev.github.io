@@ -6,8 +6,10 @@ episode: 2
 draft: false
 tags: [dotnet, aspire, powershell, worktrees, claude-code]
 teaser: "By worktree three, I’d lost track of which terminal was running which instance. One PowerShell command sorted it out."
-summary: How our team runs a multi-service .NET Aspire app across multiple worktrees without port collisions or per-project setup, via a shared PowerShell profile checked into the repo.
+summary: How we used a shared PowerShell profile to run a multi-service .NET Aspire app across multiple worktrees without port collisions.
 ---
+
+> **December 2026 update.** I still use worktrees, but I rarely run the platform locally. Here’s [how I review changes now](/uses/).
 
 FSP-Horizon is a multi-service .NET Aspire app: a Core API, an Auth API, a Portal frontend, an Ortec worker, Seq, Storybook, and the Aspire dashboard itself. Running one instance is a `dotnet run` in the AppHost project. The trouble starts when multiple agents are working in different worktrees and I want to check all of them at once.
 

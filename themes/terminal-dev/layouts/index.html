@@ -1,77 +1,28 @@
 {{ define "main" }}
-{{- $posts := first 4 (partial "published-writing.html" .) -}}
-{{- $projects := site.Data.projects -}}
-<main>
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="prompt">
-        <span class="dollar">$</span>
-        <span class="cmd">whoami</span><span class="cursor" aria-hidden="true"></span>
-      </div>
-      <h1 class="headline">Koen van<br>der <span class="accent">Borght.</span></h1>
-      <p class="home-role">Senior developer &amp; tech lead at Gomocha</p>
-      <p class="tagline">{{ .Params.intro }}</p>
-      <div class="ctas">
-        <a href="/posts/" class="btn btn-primary">Read the blog</a>
-        <a href="/about/" class="btn btn-ghost">About me</a>
-        <a href="/contact/" class="home-contact">Get in touch <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </header>
+<section class="hero">
+  <button class="prompt" data-shell aria-label="Open terminal"><span>$</span> whoami<i></i></button>
+  <h1>Koen<br>van der Borght<em>.</em></h1>
+  <p>{{ .Params.intro }}</p>
+  {{ partial "portrait.html" . }}
+</section>
 
-  <section class="home-section" id="now-shipping" aria-labelledby="work-heading">
-    <h2 class="home-section-title" id="work-heading">What I'm working on</h2>
-    <div class="home-work-row">
-      <div>
-        <span class="home-label">At Gomocha</span>
-        <h3>FSP Horizon</h3>
-      </div>
-      <div class="home-work-body">
-        <p>I'm leading the rebuild of our field service platform on .NET Aspire and React. With Fable and Astra, I'm now porting features and services in days. That used to take weeks.</p>
-        <a href="/about/">More about my work <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="home-section" id="projects" aria-labelledby="projects-heading">
-    <div class="home-section-heading">
-      <h2 class="home-section-title" id="projects-heading">Things I'm building</h2>
-      <a href="{{ $projects.showcase }}">borght.dev <span aria-hidden="true">↗</span></a>
-    </div>
-    {{ range $project := $projects.items }}
-    <div class="home-work-row">
-      <div>
-        <span class="home-label">{{ .kind }}</span>
-        <h3>{{ with .url }}<a href="{{ . }}">{{ $project.name }} <span aria-hidden="true">↗</span></a>{{ else }}{{ .name }}{{ end }}</h3>
-        {{ with .status }}<span class="home-status">{{ . }}</span>{{ end }}
-      </div>
-      <div class="home-work-body">
-        <p>{{ .summary }}</p>
-        {{ if .release_repo }}
-          {{- $release := partial "latest-release.html" . -}}
-          <a href="{{ $release.url }}">{{ $release.version }} release notes <span aria-hidden="true">↗</span></a>
-          <span class="home-release-date">{{ time.Format "2006-01-02" $release.released }}</span>
-        {{ end }}
-      </div>
-    </div>
-    {{ end }}
-  </section>
-
-  <section class="home-section" aria-labelledby="writing-heading">
-    <div class="home-section-heading">
-      <h2 class="home-section-title" id="writing-heading">Latest writing</h2>
-      <a href="/posts/">All posts <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="home-writing">
-      {{ range $posts }}
-      <a href="{{ .RelPermalink }}" class="home-post">
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-        <h3>{{ .Title }}</h3>
-        <span class="home-read-time">{{ .ReadingTime }} min read</span>
-        <span class="home-post-arrow" aria-hidden="true">→</span>
-      </a>
-      {{ end }}
-    </div>
-  </section>
-</main>
+{{ with partial "published-writing.html" . }}
+<section>
+  <div class="section-title"><h2>Latest writing</h2><a href="/posts/">All posts →</a></div>
+  {{ range $i, $page := first 3 . }}
+    {{ partial "blog-row.html" (dict "page" . "featured" (eq $i 0) "compact" (ne $i 0)) }}
+  {{ end }}
+</section>
+{{ end }}
+<section id="projects">
+  <div class="section-title"><h2>On my desk</h2><a href="{{ site.Data.projects.showcase }}">All projects ↗</a></div>
+  {{ partial "glyphkin.html" . }}
+</section>
+<section id="now-shipping">
+  <div class="section-title"><h2>What I’m working on</h2><a href="/now/">Now →</a></div>
+  {{ range first 2 (site.GetPage "/now").Params.items }}
+    {{ partial "now-row.html" . }}
+  {{ end }}
+  <a class="more" href="/lab/">Try the experiments in my lab →</a>
+</section>
 {{ end }}

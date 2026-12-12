@@ -1,2 +1,7 @@
-{{- /* Notes have no title by design; the first sentence stands in for one, the same way the phone app lists them. */ -}}
-{{- with .Title }}{{ . }}{{ else }}{{ .Plain | replaceRE "\\s+" " " | strings.TrimSpace | truncate 90 }}{{ end -}}
+{{- /* Return plain text so HTML attributes, JSON and RSS escape it exactly once. */ -}}
+{{- $title := .Title -}}
+{{- if and (not $title) .IsPage -}}
+  {{- $title = .Plain | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace -}}
+{{- if gt (strings.RuneCount $title) 90 }}{{ $title = printf "%s…" (substr $title 0 89) }}{{ end -}}
+{{- end -}}
+{{- return $title -}}

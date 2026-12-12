@@ -10,7 +10,7 @@ import matter from "gray-matter";
 import { readFileSync, mkdirSync, readdirSync } from "node:fs";
 import { join, relative, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SiteTerminalCard, type SeriesKey } from "./og-card.tsx";
+import { SiteTerminalCard } from "./og-card.tsx";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
@@ -23,19 +23,11 @@ mkdirSync(OUT, { recursive: true });
 const fontRegular = readFileSync(join(FONTS, "JetBrainsMono-Regular.ttf"));
 const fontBold = readFileSync(join(FONTS, "JetBrainsMono-Bold.ttf"));
 
-// Map Hugo series identifiers → card accent slot.
-const SERIES_MAP: Record<string, SeriesKey> = {
-  borgdock: "engineering",
-  "my-setup": "notes",
-  "ai-native-engineering": "field",
-  "fsp-horizon": "dispatches",
-  "multi-worktree-dotnet": "essays",
-};
+const portrait = "data:image/jpeg;base64," + readFileSync(join(ROOT, "static", "profile.jpg")).toString("base64");
 
 interface PageInput {
   slug: string;
   title: string;
-  series: SeriesKey;
   date?: string;
   tags: string[];
   path: string;
@@ -73,15 +65,6 @@ function formatDate(d: unknown): string | undefined {
   return m ? `${m[1]} · ${m[2]} · ${m[3]}` : undefined;
 }
 
-function detectSeries(rel: string, frontmatter: Record<string, unknown>): SeriesKey {
-  const sid = frontmatter.seriesId as string | undefined;
-  if (sid && SERIES_MAP[sid]) return SERIES_MAP[sid];
-  const m = rel.match(/^series\/([^/]+)\//);
-  if (m && SERIES_MAP[m[1]]) return SERIES_MAP[m[1]];
-  if (rel.startsWith("notes/")) return "notes";
-  return "engineering";
-}
-
 // Path widget label, mirroring the site's nav idiom (~/blog, ~/series/foo, etc.).
 function pathLabel(rel: string): string {
   if (rel === "_index" || rel === "") return "~/";
@@ -109,7 +92,7 @@ function buildInputs(): PageInput[] {
   for (const path of files) {
     const raw = readFileSync(path, "utf8");
     const { data, content } = matter(raw);
-    if (data.draft === true) continue;
+    if (data.draft === true || data.upcoming === true) continue;
 
     const rel = relative(CONTENT, path).replace(/\\/g, "/");
     const slug = slugFromPath(path);
@@ -123,7 +106,7 @@ function buildInputs(): PageInput[] {
     inputs.push({
       slug,
       title,
-      series: detectSeries(rel, data),
+
       date: formatDate(data.date),
       tags: Array.isArray(data.tags) ? (data.tags as string[]) : [],
       path: pathLabel(rel.replace(/\.md$/, "")),
@@ -136,11 +119,10 @@ function buildInputs(): PageInput[] {
 async function renderOne(input: PageInput) {
   const tree = SiteTerminalCard({
     title: input.title,
-    series: input.series,
+    portrait,
     date: input.date,
     tags: input.tags,
     path: input.path,
-    dark: false, // light only — social platforms render against light surrounds
   });
 
   const svg = await satori(tree, {
@@ -170,7 +152,7 @@ async function renderOne(input: PageInput) {
   const titlePreview =
     input.title.length > 50 ? input.title.slice(0, 47) + "..." : input.title;
   console.log(
-    `✓ ${input.slug.padEnd(38)} ${(size / 1024).toFixed(1).padStart(5)} KB  · ${input.series.padEnd(11)} · ${titlePreview}`,
+    `✓ ${input.slug.padEnd(38)} ${(size / 1024).toFixed(1).padStart(5)} KB  · ${titlePreview}`,
   );
 }
 

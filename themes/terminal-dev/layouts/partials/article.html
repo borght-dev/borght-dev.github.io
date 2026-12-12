@@ -1,0 +1,51 @@
+{{ $series := eq .Section "series" }}
+{{ $others := complement (slice .) (partial "published-writing.html" .) }}
+<article data-reader>
+  <header class="article-heading">
+    <nav class="crumb" aria-label="Breadcrumbs">
+      <a href="/posts/">Blog</a>
+      {{ if $series }} / <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a> / Part {{ .Params.episode }}{{ end }}
+    </nav>
+    <h1>{{ .Title }}</h1>
+    <div class="meta">{{ .Date.Format "02 Jan 2006" }} · {{ .ReadingTime }} min read
+      <button data-bookmark aria-pressed="false" hidden>Save</button>
+    </div>
+    {{ with .Params.subtitle | default .Params.teaser | default .Params.summary }}<p class="lead">{{ . }}</p>{{ end }}
+    <button class="more" data-resume hidden>Continue reading →</button>
+  </header>
+  <div class="article-layout">
+    {{ if .Fragments.Headings }}
+      <details class="toc" open>
+        <summary>On this page</summary>
+        {{ .TableOfContents }}
+      </details>
+    {{ end }}
+    <div class="prose" data-body>{{ .Content }}</div>
+  </div>
+</article>
+<div class="article-end">
+  {{ partial "tags.html" . }}
+  <div class="actions">
+    <a href="mailto:{{ site.Params.email }}?subject={{ printf "Re: %s" .Title }}">Reply by email →</a>
+    <button data-copy="{{ .Permalink }}">Copy link</button>
+  </div>
+  {{ if $series }}
+    <nav aria-label="More in this series">
+      <h2 class="section-title">{{ .Parent.Title }}</h2>
+      {{ range where (where (.Parent.RegularPages.ByParam "episode") "Draft" false) "Params.upcoming" "ne" true }}
+        {{ if ne .RelPermalink $.RelPermalink }}
+          <a class="part" data-story href="{{ .RelPermalink }}">
+            <span class="meta">{{ if lt .Params.episode $.Params.episode }}← Previous{{ else }}Next →{{ end }} · Part {{ .Params.episode }}<span data-status></span></span>
+            {{ .Title }}
+          </a>
+        {{ end }}
+      {{ end }}
+      <a class="more" href="{{ .Parent.RelPermalink }}">All parts →</a>
+    </nav>
+    {{ $others = where $others "Params.seriesId" "ne" .Params.seriesId }}
+  {{ end }}
+  {{ with first 2 $others }}
+    <h2 class="section-title">More to read</h2>
+    {{ range . }}{{ partial "blog-row.html" (dict "page" . "compact" true) }}{{ end }}
+  {{ end }}
+</div>

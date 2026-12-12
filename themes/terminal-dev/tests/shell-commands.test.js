@@ -292,3 +292,16 @@ test('top: dispatches shell:top via ctx.dispatchEvent', () => {
   assert.equal(events.length, 1);
   assert.equal(events[0].type, 'shell:top');
 });
+
+test('cat opens an episode at the published nested URL', () => {
+  const ctx = makeCtx();
+  ctx.site.files = { '02-worktrees.md': '/series/my-setup/02-worktrees/' };
+  dispatch('cat 02-worktrees.md', ctx);
+  assert.deepEqual(ctx.calls.navigate, ['/series/my-setup/02-worktrees/']);
+});
+
+test('cd opens the new pages and setup alias', () => {
+  const ctx = makeCtx();
+  for (const path of ['setup', 'uses', 'lab', 'now']) dispatch('cd ' + path, ctx);
+  assert.deepEqual(ctx.calls.navigate, ['/uses/', '/uses/', '/lab/', '/now/']);
+});

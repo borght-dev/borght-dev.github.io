@@ -1,0 +1,37 @@
+{{ $name := .Get 0 }}
+<figure class="demo {{ $name }}">
+  {{ if eq $name "worktrees" }}
+    <div class="choices" role="group" aria-label="Worktree">
+      {{ range seq 0 5 }}<button type="button" aria-pressed="{{ eq . 2 }}" data-tree="{{ . }}">{{ if . }}{{ . }}{{ else }}Base{{ end }}</button>{{ end }}
+    </div>
+    <div class="terminal" aria-live="polite">
+      <div class="command"><b>❯ fsp 2</b><span>offset +2000</span></div>
+      <div class="ports">
+        <span>Core API<strong data-port="5100">7100</strong></span>
+        <span>Auth API<strong data-port="5200">7200</strong></span>
+        <span>Portal<strong data-port="5300">7300</strong></span>
+      </div>
+    </div>
+    <figcaption>Example ports · Three of seven services shown</figcaption>
+  {{ else }}
+    {{ $demo := index site.Data.demos $name }}
+    <div class="choices" role="group" aria-label="{{ $demo.label }}">
+      {{ range $i, $step := $demo.steps }}
+        <button type="button" data-choice="{{ $i }}" aria-pressed="{{ eq $i 0 }}">
+          {{ if or (eq $name "phone") (eq $name "review") }}<span aria-hidden="true">{{ add $i 1 }}</span>{{ end }}
+          {{ .name }}
+          {{ if eq $name "borgdock" }}<span>{{ .title }}</span>{{ end }}
+        </button>
+      {{ end }}
+    </div>
+    <div class="panels" aria-live="polite">
+      {{ range $i, $step := $demo.steps }}
+        <div data-panel="{{ $i }}" {{ if $i }}hidden{{ end }}>
+          {{ with .image }}<img src="/images/projects/{{ . }}" width="480" height="480" loading="lazy" alt="{{ $step.title }}">{{ end }}
+          <div><strong>{{ .title }}</strong><p>{{ .body }}</p></div>
+        </div>
+      {{ end }}
+    </div>
+    <figcaption>{{ $demo.caption }}</figcaption>
+  {{ end }}
+</figure>

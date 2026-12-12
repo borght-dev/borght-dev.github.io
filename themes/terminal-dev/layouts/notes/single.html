@@ -1,34 +1,12 @@
 {{ define "main" }}
-<article class="article-shell note-shell">
-  <nav class="breadcrumbs">
-    <a href="/">~</a><span class="sep">/</span>
-    <a href="/notes/">notes</a><span class="sep">/</span>
-    <span>{{ .File.BaseFileName }}</span>
+<article class="narrow">
+  <a href="/notes/">← All notes</a>
+  <h1>{{ .Date.Format "02 Jan 2006" }}</h1>
+  <div class="prose">{{ .Content }}</div>
+  {{ partial "tags.html" . }}
+  <nav class="actions">
+    {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← Older note</a>{{ end }}
+    {{ with .NextInSection }}<a href="{{ .RelPermalink }}">Newer note →</a>{{ end }}
   </nav>
-
-  <div class="note-meta">
-    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ dateFormat "2006-01-02" .Date }}</time>
-    {{ range .Params.tags }}<span class="blog-row-hashtag">#{{ . }}</span>{{ end }}
-  </div>
-  <div class="article-content note-body">
-    {{ .Content }}
-  </div>
-
-  {{ if or .PrevInSection .NextInSection }}
-  <nav class="article-nav">
-    {{ if .PrevInSection }}
-      <a href="{{ .PrevInSection.RelPermalink }}">
-        <span class="label">← previous</span>
-        <span>{{ partial "note-title.html" .PrevInSection }}</span>
-      </a>
-    {{ else }}<span></span>{{ end }}
-    {{ if .NextInSection }}
-      <a href="{{ .NextInSection.RelPermalink }}" class="next">
-        <span class="label">next →</span>
-        <span>{{ partial "note-title.html" .NextInSection }}</span>
-      </a>
-    {{ else }}<span></span>{{ end }}
-  </nav>
-  {{ end }}
 </article>
 {{ end }}

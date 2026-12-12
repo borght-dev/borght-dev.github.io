@@ -1,0 +1,17 @@
+{{ define "main" }}
+<section class="narrow">
+  <span class="prompt">$ cat ~/.now</span>
+  <h1>Now<em>.</em></h1>
+  <h2 class="sr-only">Current projects</h2>
+  {{ range .Params.items }}
+    {{ partial "now-row.html" . }}
+    {{ if eq .title "Klink" }}
+      <figure class="article-figure">
+        <button class="article-image-trigger" data-full-src="/images/projects/klink.webp" aria-label="Enlarge Klink Sudoku screenshot">
+          <img src="/images/projects/klink.webp" alt="A puzzle in Klink Sudoku" loading="lazy">
+        </button>
+      </figure>
+    {{ end }}
+  {{ end }}
+</section>
+{{ end }}

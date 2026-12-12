@@ -1,0 +1,2 @@
+{{ $release := partialCached "latest-release.html" . .id }}
+<a class="more" href="{{ $release.url }}">{{ $release.version }} release notes ↗</a>

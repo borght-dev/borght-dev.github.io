@@ -1,0 +1,11 @@
+<article class="now-row">
+  <h3>{{ .title }}</h3>
+  <div><p>{{ .summary | markdownify }}</p>
+    {{ with .project }}
+      {{ range where site.Data.projects.items "id" . }}
+        <a class="more" href="{{ .url }}">Visit {{ .name }} ↗</a>
+        {{ if .release_repo }}{{ partial "release.html" . }}{{ end }}
+      {{ end }}
+    {{ end }}
+  </div>
+</article>

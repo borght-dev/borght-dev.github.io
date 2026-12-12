@@ -1,98 +1,19 @@
 {{ define "main" }}
-{{- $items := partial "published-writing.html" . -}}
-{{- $latest := index $items 0 -}}
-{{- $seriesRoot := $.Site.GetPage "/series" -}}
-{{- $seriesCount := 0 -}}
-{{- if $seriesRoot }}{{ $seriesCount = len $seriesRoot.Sections }}{{ end -}}
-
-{{/* Tag counts */}}
-{{- $tagMap := dict -}}
-{{- range $items -}}
-  {{- range .Params.tags -}}
-    {{- $cur := index $tagMap . | default 0 -}}
-    {{- $tagMap = merge $tagMap (dict . (add $cur 1)) -}}
-  {{- end -}}
-{{- end -}}
-{{- $sortedTags := slice -}}
-{{- range $name, $count := $tagMap -}}
-  {{- $sortedTags = $sortedTags | append (dict "name" $name "count" $count) -}}
-{{- end -}}
-{{- $sortedTags = sort $sortedTags "count" "desc" -}}
-
-<section class="blog-list">
-  <nav class="breadcrumbs">
-    <a href="/">~</a><span class="sep">/</span>
-    <a href="/posts/">blog</a>
-  </nav>
-
-  <header class="blog-list-header">
-    <div class="prompt-line">
-      <span class="dollar">$</span>
-      <span class="cmd">ls -la</span>
-      <span class="path">~/blog</span>
-    </div>
-    <p class="blog-list-meta">
-      {{ len $items }} {{ if eq (len $items) 1 }}post{{ else }}posts{{ end }}
-      {{ if gt $seriesCount 0 }} · {{ $seriesCount }} {{ if eq $seriesCount 1 }}series{{ else }}series{{ end }}{{ end }}
-      {{ if $latest }} · last entry {{ dateFormat "2006-01-02" $latest.Date }}{{ end }}
-    </p>
-  </header>
-
-  <div class="blog-tabs" role="tablist" aria-label="filter by tag">
-    <button class="blog-tab is-active" role="tab" aria-selected="true" data-tag="all">
-      all <span class="blog-tab-count">{{ len $items }}</span>
-    </button>
-    {{- $visibleTabs := 8 -}}
-    {{ range $i, $t := $sortedTags }}
-      <button class="blog-tab{{ if ge $i $visibleTabs }} is-overflow{{ end }}" role="tab" aria-selected="false" data-tag="{{ $t.name }}">
-        {{ $t.name }} <span class="blog-tab-count">{{ $t.count }}</span>
-      </button>
+{{ partial "writing-header.html" . }}
+{{ $items := partial "published-writing.html" . }}
+<div class="filters">
+  <button data-search>Search articles <kbd>⌘ K</kbd></button>
+  <details><summary>Topics</summary><div class="tags">
+    {{ range site.Taxonomies.tags.Alphabetical }}
+      <a href="{{ .Page.RelPermalink }}">#{{ .Name }}</a>
     {{ end }}
-    {{ if gt (len $sortedTags) $visibleTabs }}
-      <button class="blog-tab blog-tab-more" type="button" aria-expanded="false" data-tabs-more>
-        +{{ sub (len $sortedTags) $visibleTabs }} more
-      </button>
-    {{ end }}
-  </div>
-
-  <ol class="blog-rows" role="list">
-    {{ range $i, $p := $items }}
-      {{ partial "blog-row.html" (dict "page" $p "latest" (eq $i 0)) }}
-    {{ end }}
-    {{ if eq (len $items) 0 }}<p class="tagline">Nothing published yet.</p>{{ end }}
-  </ol>
+  </div></details>
+</div>
+<section id="writing-list">
+  <h2 class="sr-only">Articles</h2>
+  {{ range $i, $page := $items }}
+    {{ partial "blog-row.html" (dict "page" . "featured" (eq $i 0) "illustrated" (eq $i 0)) }}
+  {{ else }}<p>Nothing published yet.</p>{{ end }}
+  <p data-empty hidden>Save an article to find it here on this device.</p>
 </section>
-
-<script>
-  (function () {
-    const tabs = document.querySelectorAll('.blog-tab:not(.blog-tab-more)');
-    const rows = document.querySelectorAll('.blog-row');
-    const tabList = document.querySelector('.blog-tabs');
-    const more = document.querySelector('[data-tabs-more]');
-    more?.addEventListener('click', () => {
-      tabList.classList.add('is-expanded');
-      more.setAttribute('aria-expanded', 'true');
-      more.hidden = true;
-    });
-    if (!tabs.length || !rows.length) return;
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const tag = tab.dataset.tag;
-        tabs.forEach(t => {
-          const active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-        rows.forEach(row => {
-          if (tag === 'all') {
-            row.hidden = false;
-            return;
-          }
-          const tags = (row.dataset.tags || '').split(/\s+/);
-          row.hidden = !tags.includes(tag);
-        });
-      });
-    });
-  })();
-</script>
 {{ end }}

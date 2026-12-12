@@ -4,7 +4,7 @@
 {{- $pageDesc := .Site.Params.description -}}
 {{- if .Description }}{{ $pageDesc = .Description -}}
 {{- else if .Params.summary }}{{ $pageDesc = .Params.summary -}}
-{{- else if and (eq .Section "notes") .IsPage }}{{ $pageDesc = .Plain | replaceRE "\\s+" " " | strings.TrimSpace | truncate 160 }}{{ end -}}
+{{- else if and (eq .Section "notes") .IsPage }}{{ $pageDesc = .Plain | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace | truncate 160 | htmlUnescape }}{{ end -}}
 {{/* og:title and twitter:title use just the page title (no site name suffix) to stay under 60 chars. */}}
 {{- $noteTitle := partial "note-title.html" . -}}
 {{- $pageTitle := cond (ne $noteTitle "") $noteTitle .Site.Title -}}
@@ -25,11 +25,12 @@
 {{- $ogImageAbs := $ogImage | absURL -}}
 
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:type" content="{{ if and .IsPage (in (slice "posts" "series" "notes") .Section) }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:title" content="{{ $pageTitle }}">
 <meta property="og:description" content="{{ $pageDesc }}">
 <meta property="og:image" content="{{ $ogImageAbs }}">
+<meta property="og:image:alt" content="{{ $pageTitle }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
@@ -50,22 +51,15 @@
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
 
 {{ $opts := dict "targetPath" "main.css" "enableSourceMap" false }}
 {{ $style := resources.Get "sass/main.scss" | css.Sass $opts | resources.Fingerprint }}
 {{/* onerror recovers from stale cached HTML pointing to a fingerprinted CSS that no longer exists post-deploy. Guarded to fire at most once per tab to avoid reload loops. */}}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}" onerror="(function(){try{if(sessionStorage.getItem('css-recovered'))return;sessionStorage.setItem('css-recovered','1');location.reload()}catch(e){location.reload()}})()">
 
-{{ $jsOpts := dict "minify" true "format" "esm" "targetPath" "js/ps-live.js" }}
-{{ $psLive := resources.Get "js/ps-live.js" | js.Build $jsOpts | resources.Fingerprint }}
-<script type="module" src="{{ $psLive.RelPermalink }}" integrity="{{ $psLive.Data.Integrity }}" defer></script>
-{{ $shellOpts := dict "minify" true "format" "esm" "targetPath" "js/shell.js" }}
-{{ $shell := resources.Get "js/shell.js" | js.Build $shellOpts | resources.Fingerprint }}
-<script type="module" src="{{ $shell.RelPermalink }}" integrity="{{ $shell.Data.Integrity }}" defer></script>
-{{ $zoomOpts := dict "minify" true "format" "esm" "targetPath" "js/image-zoom.js" }}
-{{ $zoom := resources.Get "js/image-zoom.js" | js.Build $zoomOpts | resources.Fingerprint }}
-<script type="module" src="{{ $zoom.RelPermalink }}" integrity="{{ $zoom.Data.Integrity }}" defer></script>
+{{ $js := resources.Get "js/site.js" | js.Build (dict "minify" true "format" "esm") | resources.Fingerprint }}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
 
 <!-- RSS -->
 {{ range .AlternativeOutputFormats -}}
@@ -104,15 +98,13 @@
 <script type="application/ld+json">
 {{ jsonify $jsonOpts $personLd | safeJS }}
 </script>
-{{- else if and .IsPage (eq .Section "posts") -}}
-{{- $ogImagePost := .Params.image | default .Site.Params.social.image | default "images/og-preview.png" -}}
-{{- $ogImagePostAbs := $ogImagePost | absURL -}}
+{{- else if and .IsPage (in (slice "posts" "series") .Section) -}}
 {{- $postNode := dict
     "@context" "https://schema.org"
     "@type" "BlogPosting"
     "headline" .Title
     "description" ($pageDesc)
-    "image" $ogImagePostAbs
+    "image" $ogImageAbs
     "url" .Permalink
     "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
     "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
@@ -127,7 +119,7 @@
 {{- $pageNode := dict
     "@context" "https://schema.org"
     "@type" "WebPage"
-    "name" .Title
+    "name" $pageTitle
     "description" ($pageDesc)
     "url" .Permalink
     "isPartOf" (dict "@type" "WebSite" "name" .Site.Title "url" (.Site.BaseURL | absURL))

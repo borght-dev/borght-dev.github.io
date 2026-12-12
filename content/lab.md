@@ -11,22 +11,6 @@ My desk display has a face when it’s idle. Switch screens to see what it shows
 
 [See the enclosure and hardware ↗](https://borght.dev/glyphkin/)
 
-## Parallel worktrees
-
-Pick a worktree to change the terminal colour and move three services to a different port range.
-
-{{< demo "worktrees" >}}
-
-[How I run .NET Aspire in parallel →](/series/my-setup/02-my-ai-first-dotnet-aspire-development-setup/)
-
-## From my phone to the Mac mini
-
-Follow a prompt from the terminal on my phone to a working session at home.
-
-{{< demo "phone" >}}
-
-[Read about the setup →](/series/my-setup/01-claude-code-on-my-phone/)
-
 ## BorgDock
 
 Pick a pull request in this sample tray to see what needs attention.
@@ -37,8 +21,24 @@ Pick a pull request in this sample tray to see what needs attention.
 
 ## A pull request with a coding agent
 
-Here’s an example of a change moving from a worktree through CI and review. Step through it to see where I get involved.
+Follow an example from a failing test to the recording I’d check on my phone.
 
 {{< demo "review" >}}
 
-[More on my workflow →](/uses/)
+[How I work with Vera at Gomocha →](/uses/#vera-at-gomocha)
+
+## Parallel worktrees
+
+Try the PowerShell profile from my May 2026 setup. Pick a worktree to change the terminal colour and move three services to a different port range.
+
+{{< demo "worktrees" >}}
+
+[How I ran .NET Aspire in parallel →](/series/my-setup/02-my-ai-first-dotnet-aspire-development-setup/)
+
+## From my phone to the Mac mini
+
+Follow the connection from my phone to the tmux session I used for Claude Code in May 2026.
+
+{{< demo "phone" >}}
+
+[Read about my earlier setup →](/series/my-setup/01-claude-code-on-my-phone/)

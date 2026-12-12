@@ -7,7 +7,9 @@ items:
     summary: "I lead the rebuild of Gomocha’s field service platform on .NET Aspire and React. With Fable and Astra I can now port a feature in days. That used to take weeks."
   - title: BorgDock
     project: borgdock
-    summary: "I built [BorgDock](/series/borgdock/) to see my pull requests, CI results and reviews in one place. These days I reach for the tray more often than the sidebar."
+    summary: "I use [BorgDock](/series/borgdock/) to keep track of pull requests and CI at my desk. I also built BorgDock Review, a separate iOS app I use to review PRs on my phone."
+  - title: Vera
+    summary: "I set up [Vera at Gomocha](/uses/#vera-at-gomocha) to pick up bugs, fix failing end-to-end tests, and improve coverage. Colleagues can ask Vera questions about the platform in Teams."
   - title: Glyphkin
     project: glyphkin
     intro: "A little screen that tells me when one of my coding agents needs me. When nothing needs me, it smiles."
@@ -19,5 +21,5 @@ items:
     project: restrol
     summary: "I’m trying things on my Bambu Lab X2D and building Restrol to figure out which leftover spool has enough filament for the next print."
   - title: Writing
-    summary: "I’m writing about [my development setup](/series/my-setup/), the decisions behind BorgDock and how my day changes when I work with coding agents."
+    summary: "I’m writing about [my development setup](/uses/), the decisions behind BorgDock and how my day changes when I work with coding agents."
 ---

@@ -4,6 +4,7 @@
 {{ else }}
   <article class="narrow">
     <span class="prompt">$ cat ~/{{ .File.BaseFileName }}</span>
+    {{ with .Lastmod }}<span class="meta"> · Updated <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "02 Jan 2006" }}</time></span>{{ end }}
     <h1>{{ .Title }}<em>.</em></h1>
     <div class="prose">{{ .Content }}</div>
     {{ if eq .File.BaseFileName "contact" }}<button data-copy="{{ site.Params.email }}" class="button">Copy email address</button>{{ end }}

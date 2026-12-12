@@ -1,31 +1,34 @@
 ---
 title: "What I use"
-description: "My Windows laptop, Mac mini, phone, keyboards and the tools that tie them together."
+description: "How I use T3 Code on desktop and phone, review pull requests with BorgDock Review on iOS, and work with Vera at Gomocha."
+lastmod: 2026-12-12
 aliases: ["/setup/"]
 ---
 
-I can start a task from my phone and check the pull request at my desk. The bit I kept getting wrong was remembering which terminal belonged to which branch.
+At Gomocha I lead the rebuild of our field service platform, FSP Horizon. I rarely run it locally these days. I usually review the screenshots, recordings, or test results that Claude or Codex posts on the pull request or in **T3 Code**.
 
-## At my desk
+I use T3 Code on my desktop and my phone. Each task gets its own thread and Git worktree, so Claude Code and Codex can work in parallel on the same repo.
 
-On my Windows laptop, I use Windows Terminal and a shared PowerShell profile. The command `run` opens the base repository and five Git worktrees. I give each one a colour and its own range of ports.
+## Reviewing pull requests on my phone
 
-{{< demo "worktrees" >}}
+At my desk I use [BorgDock](https://borgdock.dev/) to keep track of pull requests, builds, and review comments. For my iPhone I built a separate iOS app, **BorgDock Review**. I can open the linked Azure DevOps work item, read the diff, and see what changed since my last review.
 
-![Six Windows Terminal panes in different colours](/images/my-setup/02-run-a-layout.png "My base repository and five worktrees in Windows Terminal")
+For a layout bug I ask Claude or Codex for before and after screenshots at the same screen size. For an interaction I want a short recording. If a filter disappears after a reload, show me the reload.
 
-I use `nb` to start a branch and `cicheck` to run the same checks locally that run in CI. I wrote up [how I run several copies of the same Aspire app](/series/my-setup/02-my-ai-first-dotnet-aspire-development-setup/).
+## Vera at Gomocha
 
-## On my phone
+I set up **Vera**, an agent that picks up bugs on its own and opens pull requests. Vera.Node is the .NET service that decides what to run next and starts a Claude or Codex session for the job.
 
-I use Termius to connect to my Mac mini over Tailscale. With tmux I can lock my phone, do something else and come back to the same session. Here’s [how I set that up](/series/my-setup/01-claude-code-on-my-phone/).
+Vera fixes failing end-to-end tests and improves tests that already pass. Take that filter example. A test can happily click Save, see a success message, and pass even if the filter is gone the next time you open the page.
 
-## Between pull requests
+{{< demo "review" >}}
 
-I work with Claude Code and Codex. I use T3 Code to work across branches, and [BorgDock](https://borgdock.dev/) to check builds, reviews and Azure DevOps work items from the tray.
+Anyone at Gomocha can also ask Vera a question in Microsoft Teams. If a colleague wants to know why the platform behaves a certain way, Vera can look through the code and related work items and answer in the same chat.
 
-![Pull requests and checks in BorgDock](/images/projects/borgdock.webp "BorgDock on the desktop")
+## My Mac mini and Windows laptop
 
-## Away from the screen
+I keep my dotfiles in one Git repo that syncs every 15 minutes. Claude Code and Codex share the same instructions and skills across both machines. [Glyphkin](/lab/#glyphkin), the little ESP32 display on my desk, tells me when an agent is waiting for an answer.
 
-I switch between an ErgoDox with Gateron Browns and a Keychron Q1 with Zealios 67g switches. My Bambu Lab X2D has given me two more projects, a case for [Glyphkin](/lab/#glyphkin) and [Restrol](https://borght.dev/restrol/) to keep track of leftover filament.
+My QMK layout for the NuPhy Air75 V2 lives in there too. On Windows, double-tapping `Print Screen` sends `Win+Shift+S`.
+
+I wrote about [my earlier terminal setup](/series/my-setup/) in May 2026.

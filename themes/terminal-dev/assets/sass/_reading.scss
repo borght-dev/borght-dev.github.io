@@ -22,7 +22,7 @@
   border-bottom: 1px solid var(--rule);
 }
 .writing-row .meta { display: block; margin-bottom: 9px; }
-.writing-row h3 { font: bold clamp(1.45rem, 3.2vw, 1.8rem)/1.16 var(--serif); letter-spacing: -.033em; }
+.writing-row h3 { font-size: clamp(1.35rem, 3.2vw, 1.75rem); }
 .writing-row h3 span, .writing-row:hover h3, [data-status] { color: var(--accent); }
 .writing-row p { max-width: 62ch; }
 .writing-row:hover { text-decoration: none; }
@@ -32,7 +32,7 @@
 .writing-row.compact { padding-block: 20px; }
 .writing-row.compact > div { display: flex; align-items: baseline; gap: 20px; }
 .writing-row.compact .meta { width: 275px; margin: 0; flex-shrink: 0; }
-.writing-row.compact h3 { font: 600 1.125rem/1.45 Inter, sans-serif; letter-spacing: -.025em; }
+.writing-row.compact h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.45; letter-spacing: -.025em; }
 .page-heading + .series { margin-top: 32px; }
 .series .series-heading { padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
 .series h2 a, .article-end .part { color: var(--ink); }
@@ -43,7 +43,8 @@
 .article-heading, .article-end { max-width: 700px; }
 .article-heading { margin-bottom: 32px; }
 .article-heading h1 {
-  font: bold clamp(2.15rem, 5vw, 3.55rem)/1.07 var(--serif);
+  font-size: clamp(2.15rem, 5vw, 3.4rem);
+  line-height: 1.1;
   letter-spacing: -.045em;
   margin-bottom: 16px;
 }

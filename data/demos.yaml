@@ -21,10 +21,10 @@ borgdock:
     - { name: "#418 …", title: "Add role filters", body: "All checks passed. A reviewer still needs to approve this change." }
     - { name: "#421 ×", title: "Refactor hooks", body: "Two tests failed. I’d open the run and check the failing assertions before asking for review." }
 review:
-  label: Follow a change
-  caption: Example workflow · Select a step to inspect it
+  label: Follow a saved filter bug from test to review
+  caption: Example bug · Select a step to follow the fix
   steps:
-    - { name: Branch, title: Reproduce the issue, body: "I give the agent a worktree and a failing example. Here, a saved filter disappears when the page reloads." }
-    - { name: Code, title: Save the filter, body: "The agent adds a test that reloads the page, changes how the filter is saved and runs the test again." }
-    - { name: CI, title: Test the pull request, body: "The pipeline builds the branch, deploys to staging and runs the integration and browser tests." }
-    - { name: Review, title: Check the result, body: "I read the diff, try the filter on staging and decide whether the change is ready." }
+    - { name: Bug, title: "The page says “Saved”", body: "I save a filter for open orders. When I reload the page, I’m looking at every order again." }
+    - { name: Test, title: Check the results after a reload, body: "Vera extends the test to reload the page and check that open orders are still there and closed ones are gone. It fails." }
+    - { name: Fix, title: Restore the saved filter, body: "Vera picks up the bug, fixes how the page loads the saved filter, and runs the test again. This time it passes." }
+    - { name: Review, title: Watch the recording, body: "I open the PR in BorgDock Review and check the recording. After the reload, the filter is still selected and only open orders are visible." }

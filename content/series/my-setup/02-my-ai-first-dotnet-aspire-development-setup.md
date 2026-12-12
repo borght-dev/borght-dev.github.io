@@ -5,6 +5,7 @@ seriesId: my-setup
 episode: 2
 draft: false
 tags: [dotnet, aspire, powershell, worktrees, claude-code]
+teaser: "By worktree three, I’d lost track of which terminal was running which instance. One PowerShell command sorted it out."
 summary: How our team runs a multi-service .NET Aspire app across multiple worktrees without port collisions or per-project setup, via a shared PowerShell profile checked into the repo.
 ---
 
@@ -51,6 +52,8 @@ $authPort  = $BasePorts.Auth    + $offset
 $portalPort= $BasePorts.Portal  + $offset
 # ...same shape for Ortec, Seq, Storybook, Aspire dashboard
 ```
+
+{{< demo "worktrees" >}}
 
 `fsp` also takes care of a couple of setup chores before launching the app. It mirrors the Core API's connection string into the Ortec worker's user-secrets, because the two projects have different `UserSecretsId` values but talk to the same DB. And it idempotently seeds a `LOCAL-TEST-{org}` department setting plus two webhook subscription rows via `sqlcmd`, so `POST /webhooks/ortec` resolves to a tenant on a fresh DB instead of 404-ing. Then `dotnet watch run`.
 

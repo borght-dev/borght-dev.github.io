@@ -1,16 +1,15 @@
-{{- $p := .RelPermalink -}}
+{{ $writing := in (slice "series" "posts" "notes" "tags") .Section }}
 <header class="topbar">
-  <div class="topbar-inner">
-    <a href="/" class="topbar-prompt" aria-label="home">
-      <span class="pulse-dot" aria-hidden="true"></span>
-      <span><span class="who">koen</span><span class="topbar-host"><span class="at">@</span><span class="who">vanderborght</span></span><span style="color:var(--ink-mute)">:~$</span></span>
-    </a>
-    <nav class="topbar-nav" aria-label="primary">
-      <a href="/posts/"    class="{{ if hasPrefix $p "/posts" }}active{{ end }}">~/blog</a>
-      <a href="/series/"   class="{{ if hasPrefix $p "/series" }}active{{ end }}">~/series</a>
-      <a href="/notes/"    class="{{ if hasPrefix $p "/notes" }}active{{ end }}">~/notes</a>
-      <a href="{{ site.Data.projects.showcase }}" target="_blank" rel="noopener" class="hide-mobile">projects&nbsp;↗</a>
-      <a href="/about/"    class="{{ if hasPrefix $p "/about" }}active{{ end }}">~/about</a>
-    </nav>
-  </div>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="/" aria-label="Koen van der Borght, home"><i></i>koen<span class="host"><em>@</em>vanderborght</span><em>:~$</em></a>
+    <a href="/posts/" {{ if $writing }}aria-current="true"{{ end }}>Blog</a>
+    <a href="/uses/" {{ if eq .RelPermalink "/uses/" }}aria-current="page"{{ end }}>Setup</a>
+    <a href="/about/" {{ if eq .RelPermalink "/about/" }}aria-current="page"{{ end }}>About</a>
+    <a class="project-link" href="{{ site.Data.projects.showcase }}">Projects ↗</a>
+    <button class="icon" data-search aria-label="Search and commands" title="Search (⌘ K or Ctrl K)">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+    </button>
+    <button class="icon" id="theme-toggle" aria-label="Change colour scheme"><span aria-hidden="true">◐</span><span id="theme-label" class="sr-only">auto</span></button>
+  </nav>
+  {{ if and .IsPage (in (slice "posts" "series") .Section) }}<div id="reading-progress"></div>{{ end }}
 </header>

@@ -84,6 +84,7 @@ export const commands = [
       if (!target) { ctx.print('cat: missing operand'); return; }
       if (target === '~/.identity') return ctx.navigate('/about/');
       if (target === 'now_shipping.md') return ctx.navigate('/#now-shipping');
+      if (ctx.site.files && Object.hasOwn(ctx.site.files, target)) return ctx.navigate(ctx.site.files[target]);
       if (target.endsWith('.md')) {
         const slug = target.replace(/\.md$/, '');
         if (ctx.site.posts && ctx.site.posts.includes(target)) {
@@ -106,6 +107,13 @@ export const commands = [
       const key = raw.replace(/\/$/, '').replace(/^~\//, '');
       const map = {
         about: '/about/',
+        blog: '/posts/',
+        now: '/now/',
+        uses: '/uses/',
+        setup: '/uses/',
+        lab: '/lab/',
+        contact: '/contact/',
+        notes: '/notes/',
         posts: '/posts/',
         series: '/series/',
         projects: 'https://borght.dev/',
@@ -178,6 +186,17 @@ export const commands = [
     },
   },
   {
+    name: 'glyphkin',
+    summary: 'wake up the desk companion',
+    run(ctx) {
+      ctx.print('╭─────────╮');
+      ctx.print('│  ▪   ▪  │');
+      ctx.print('│    ◡    │');
+      ctx.print('╰─────────╯');
+      ctx.print('Try cd lab to see my other screens.');
+    },
+  },
+  {
     name: 'fortune',
     summary: 'a random truth',
     run(ctx) {
@@ -193,9 +212,9 @@ export const commands = [
   },
   {
     name: 'top',
-    summary: 'animate the ps -ef table',
+    summary: 'show current projects',
     run(ctx) {
-      ctx.print('refreshing process table...');
+      ctx.print('FSP Horizon · BorgDock · Glyphkin · Klink · Restrol');
       if (ctx.dispatchEvent) {
         ctx.dispatchEvent(new CustomEvent('shell:top'));
       }

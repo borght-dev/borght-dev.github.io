@@ -1,0 +1,11 @@
+{{ range where (site.GetPage "/now").Params.items "project" "glyphkin" }}
+<article class="spotlight">
+  <a href="/lab/#glyphkin"><img src="/images/projects/enclosure-concept.webp" width="892" height="736" loading="lazy" alt="Glyphkin enclosure concept with a smiling pixel face"></a>
+  <div>
+    <span class="meta">ESP32 · 3D printing</span>
+    <h3>{{ .title }}</h3>
+    <p>{{ .intro }}</p>
+    <a class="more" href="/lab/#glyphkin">Try the screens →</a>
+  </div>
+</article>
+{{ end }}

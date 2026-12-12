@@ -5,6 +5,7 @@ seriesId: my-setup
 episode: 1
 draft: false
 tags: [claude-code, mobile, tailscale, tmux, termius]
+teaser: "I use a terminal on my phone and a Mac mini at home. If I lose the connection, the session keeps running."
 summary: How I run native Claude Code from my phone via Tailscale, Termius, and tmux into my Mac Mini. The Happy app was the wrapper that pushed me to roll my own.
 ---
 
@@ -37,6 +38,8 @@ The `BORGCODE=1` check is so embedded terminals inside BorgCode don't try to nes
 **Claude Code itself**, with a `cc` alias for `claude --dangerously-skip-permissions`. Real Claude Code, not a wrapper. `AskUserQuestion` works. Plan mode works. Updates are a normal `claude update` against the native installation.
 
 No proxy, no MCP relay, no toggle between local and remote. The Mac Mini runs CC, the phone is a thin terminal into it.
+
+{{< demo "phone" >}}
 
 ## How I actually use it
 

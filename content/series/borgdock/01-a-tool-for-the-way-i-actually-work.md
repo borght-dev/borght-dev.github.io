@@ -4,6 +4,7 @@ date: 2026-05-03
 seriesId: borgdock
 episode: 1
 tags: [borgdock, tauri, tooling, github-actions]
+teaser: "I built a sidebar to keep track of pull requests. A few weeks later I’d stopped opening it."
 summary: Why I built BorgDock to track my pull requests, switched from WPF to Tauri, and ended up using the tray more than the sidebar.
 ---
 
@@ -30,6 +31,8 @@ A docked sidebar made sense to me at the time. Always visible on the edge of the
 Initially I thought, I'm a Windows user, what could feel better than native Windows technologies?! Well, I was wrong. WPF was painful, partly because I was using Claude Code exclusively to write the code, and Claude is a lot better at writing React than WPF, especially on the frontend. Every UI iteration looked great as a claude.ai mockup, but as soon as I'd write a prompt and have Claude Code implement it, the result would be more of a "meh" than the "wow" I'd had initially. After yet another awful outcome from a beautiful mockup, I decided to re-implement in Tauri. By then I had colleagues using PRDock, so I couldn't ship a broken half-rewrite. I kept the WPF build alive in parallel until Tauri hit feature parity.
 
 Tauri shipped. The sidebar shipped. And then, after a few weeks of using my own tool, I quietly stopped opening it. The shape that turned out to fit my day was a tray icon with a flyout, summoned by `Ctrl+Win+Shift+F`. The sidebar still exists. I have a separate hotkey for it when I want a panel open, but I reach for the flyout much more often. The sidebar is where I go when I feel like I need more of an "overview", and the flyout is what I open when I want to do a quick check on the status of things. 
+
+{{< demo "borgdock" >}}
 
 The cost? Around two months of evenings and weekends. A WPF version thrown away. A Tauri main-thread deadlock that took a week to find. None of it was free, and the thing I'd say to anyone thinking about doing the same is: only do it if you can keep it strictly in your own time. The risk is that the side project bleeds into your day job, and suddenly you're polishing your own dashboard instead of shipping the thing the company is paying you to ship. I have one hard rule: work first, then BorgDock.
 

@@ -1,0 +1,7 @@
+{{ if eq . "my-setup" }}
+  <div class="terminal-art" aria-hidden="true">
+    {{ range seq 0 5 }}<span>❯ fsp{{ if . }} {{ . }}{{ end }}</span>{{ end }}
+  </div>
+{{ else if eq . "borgdock" }}
+  <img src="/images/projects/borgdock.webp" width="1500" height="938" alt="">
+{{ end }}

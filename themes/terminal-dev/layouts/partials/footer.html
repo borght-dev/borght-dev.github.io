@@ -1,38 +1,18 @@
-{{- $year := now.Format "2006" -}}
-{{- $build := now.Format "2006-01-02 15:04" -}}
-<footer class="foot">
-  <div class="foot-col">
-    <h4>// connect</h4>
-    {{ with .Site.Params.github }}<a href="{{ . }}" target="_blank" rel="noopener">GitHub</a>{{ end }}
-    {{ with .Site.Params.linkedin }}<a href="{{ . }}" target="_blank" rel="noopener">LinkedIn</a>{{ end }}
-    <a href="{{ site.Data.projects.showcase }}" target="_blank" rel="noopener">borght.dev</a>
-    <a href="/contact/">Contact</a>
-    <a href="/index.xml">RSS</a>
-  </div>
-  <div class="foot-col">
-    <h4>// navigate</h4>
-    <a href="/posts/">~/blog</a>
-    <a href="/series/">~/series</a>
-    <a href="/notes/">~/notes</a>
-    <a href="/about/">~/about</a>
-  </div>
-  <div class="foot-col">
-    <h4>// system</h4>
-    <div class="foot-system">
-      <span class="k">built with</span> Hugo<br>
-      <span class="k">last build</span> {{ $build }}<br>
-      <span class="foot-shell-hint">// press <kbd>\</kbd> for shell</span>
-    </div>
+<footer class="wrap foot">
+  <nav aria-label="Explore">
+    <a href="/now/">Now</a><a href="/lab/">Lab</a><a href="{{ site.Data.projects.showcase }}">Projects ↗</a>
+    <a href="/contact/">Contact</a><a href="{{ site.Params.github }}">GitHub ↗</a><a href="/index.xml">RSS</a>
+  </nav>
+  <div class="foot-end">
+    <span>© {{ now.Year }} Koen van der Borght</span>
+    <button data-shell><span aria-hidden="true">$ </span>Shell <kbd>\</kbd></button>
+    <button data-search>Search <kbd>⌘ K</kbd></button>
   </div>
 </footer>
-
-<div class="foot-bottom">
-  <span>© {{ $year }} Koen van der Borght</span>
-  <span style="display:inline-flex;align-items:center;gap:0.75rem;">
-    <button id="theme-toggle" class="foot-theme-toggle" aria-label="Cycle theme: auto, light, dark">
-      <span aria-hidden="true">◐</span>
-      <span>theme:</span>
-      <span id="theme-label" class="foot-theme-label">auto</span>
-    </button>
-  </span>
-</div>
+<dialog id="search" aria-label="Search and commands">
+  <form method="dialog">
+    <input type="search" placeholder="Search writing, projects and pages…" aria-label="Search" autofocus autocomplete="off">
+    <button aria-label="Close search" type="submit">×</button>
+  </form>
+  <div class="results" aria-live="polite"></div>
+</dialog>

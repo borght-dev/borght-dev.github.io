@@ -1,0 +1,17 @@
+{{- $index := slice -}}
+{{- range where (where site.RegularPages "Draft" false) "Params.upcoming" "ne" true -}}
+  {{- $text := .Plain | htmlUnescape -}}
+  {{- if eq .Layout "about" -}}
+    {{- $text = printf "%s %s" .Params.intro (jsonify .Params.highlights) -}}
+  {{- else if eq .Layout "now" -}}
+    {{- $text = jsonify .Params.items -}}
+  {{- end -}}
+  {{- $index = $index | append (dict "title" (partial "note-title.html" .) "url" .RelPermalink "section" .Section "tags" .Params.tags "text" (printf "%s %s" .Description $text | replaceRE "\\s+" " ")) -}}
+{{- end -}}
+{{- range (site.GetPage "/series").Sections -}}
+  {{- if not .Draft }}{{ $index = $index | append (dict "title" .Title "url" .RelPermalink "section" "series" "text" .Description) }}{{ end -}}
+{{- end -}}
+{{- range site.Data.projects.items -}}
+  {{- if .url }}{{ $index = $index | append (dict "title" .name "url" .url "section" "projects" "text" .summary) }}{{ end -}}
+{{- end -}}
+{{- $index | jsonify -}}

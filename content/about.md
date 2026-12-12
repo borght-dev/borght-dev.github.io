@@ -4,7 +4,7 @@ description: "I'm Koen van der Borght, a senior developer and tech lead at Gomoc
 layout: about
 fullName: "Koen van der Borght"
 photo: /profile.jpg
-intro: "I'm a senior developer and tech lead at [Gomocha](https://www.gomocha.com). I joined as an intern in 2016 and stayed. These days I'm leading FSP Horizon, a rebuild of our field service platform, and in my own time I build [BorgDock](https://borgdock.dev/) and a few other projects you can find on [borght.dev](https://borght.dev/). I like code where the names and structure explain what's happening."
+intro: "I joined Gomocha as an intern in 2016 and stayed. Today I lead the rebuild of our field service platform. I like code where the names and structure explain what’s happening."
 experience:
   - period: "2022-now"
     role: "Tech lead"
@@ -42,29 +42,11 @@ highlights:
     title: "Replacing Ranorex with Playwright"
     summary: "Migrated UI tests to Playwright. Removed nested retries, fixed unreliable dropdown interactions, and improved the diagnostics available when CI fails."
 stack:
-  - { name: "C#",          level: "core"  }
-  - { name: ".NET 10",     level: "core"  }
-  - { name: "Aspire",      level: "core"  }
-  - { name: "SQL Server",  level: "core"  }
-  - { name: "Azure",       level: "core"  }
-  - { name: "TypeScript",  level: "core"  }
-  - { name: "React",       level: "often" }
-  - { name: "Playwright",  level: "often" }
-  - { name: "Kubernetes",  level: "often" }
-  - { name: "Tauri",       level: "side"  }
-  - { name: "Rust",        level: "side"  }
-  - { name: "C++",         level: "side"  }
-  - { name: "SwiftUI",     level: "side"  }
-  - { name: "ESP32",       level: "side"  }
-  - { name: "Claude Code", level: "daily" }
-  - { name: "Codex",       level: "daily" }
-currently:
-  - { label: "porting", title: "FSP Horizon", summary: "With Fable and Astra, I'm now porting features and services in days. That used to take weeks." }
-  - { label: "building", title: "BorgDock", summary: "A desktop app for tracking pull requests, CI results, Azure DevOps work items, and worktrees. Built with Tauri, React, and Rust." }
-  - { label: "building", title: "Glyphkin", summary: "An ESP32 desk companion that shows which of my coding agents are running or waiting on me. I'm designing the enclosure to print on my Bambu Lab X2D." }
-  - { label: "shipping", title: "Klink", summary: "Two puzzle games around a little robot you rebuild: Klink Sudoku is on the App Store, Klink: Goods Sort is next." }
-  - { label: "writing", title: "Notes from my own workflow", summary: "BorgDock, my development setup, and what changes when I work with coding agents." }
-  - { label: "tinkering", title: "3D printing", summary: "Trying things on my Bambu Lab X2D, and building Restrol to keep track of leftover filament." }
+  - { group: "Backend", tools: "C#, .NET 10, Aspire, SQL Server" }
+  - { group: "Frontend", tools: "TypeScript, React, Playwright" }
+  - { group: "Infrastructure", tools: "Azure, Kubernetes" }
+  - { group: "Side projects", tools: "Tauri, Rust, C++, SwiftUI, ESP32" }
+  - { group: "Coding agents", tools: "Claude Code, Codex" }
 certifications:
   - { name: "Professional Scrum Master II", date: "2024-09-02", short: "PSM II" }
   - { name: "Professional Scrum Master I", date: "2024-02-12", short: "PSM I" }

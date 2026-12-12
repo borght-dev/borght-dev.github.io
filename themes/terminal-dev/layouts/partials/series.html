@@ -1,0 +1,20 @@
+{{ $series := .series }}
+{{ $episodes := where (where ($series.RegularPages.ByParam "episode") "Draft" false) "Params.upcoming" "ne" true }}
+{{ $minutes := 0 }}
+{{ range $episodes }}{{ $minutes = add $minutes .ReadingTime }}{{ end }}
+<section class="series">
+  <div class="series-heading">
+    <div>
+      <span class="meta">{{ len $episodes }} {{ if eq (len $episodes) 1 }}post{{ else }}posts{{ end }} · {{ $minutes }} min</span>
+      {{ if .detail }}<h1>{{ $series.Title }}</h1>{{ else }}<h2><a href="{{ $series.RelPermalink }}">{{ $series.Title }}</a></h2>{{ end }}
+      {{ if .detail }}<div class="prose">{{ $series.Content }}</div>{{ else }}<p>{{ $series.Params.tagline }}</p>{{ end }}
+      <div class="actions">
+        {{ with index $episodes 0 }}<a class="button" data-continue href="{{ .RelPermalink }}">Start reading →</a>{{ end }}
+        {{ with $series.OutputFormats.Get "RSS" }}<a href="{{ .RelPermalink }}">Series RSS ↗</a>{{ end }}
+      </div>
+    </div>
+    {{ partial "series-art.html" $series.Params.seriesId }}
+  </div>
+  {{ if .detail }}<h2 class="sr-only">Episodes</h2>{{ end }}
+  {{ range $episodes }}{{ partial "blog-row.html" (dict "page" . "episode" true) }}{{ end }}
+</section>

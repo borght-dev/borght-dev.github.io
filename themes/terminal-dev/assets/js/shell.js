@@ -31,18 +31,19 @@ function buildDrawer() {
     <div class="shell-output" role="log" aria-live="polite"></div>
     <form class="shell-form" autocomplete="off">
       <span class="shell-prompt">$</span>
-      <input type="text" class="shell-input" autocapitalize="off" autocorrect="off" spellcheck="false" />
+      <input type="text" class="shell-input" aria-label="Shell command" autocapitalize="off" autocorrect="off" spellcheck="false" />
     </form>
   `;
   return drawer;
 }
 
 function buildSiteData() {
-  const baked = (typeof window !== 'undefined' && window.__SHELL_SITE__) || {};
+  const files = JSON.parse(document.querySelector('#shell-files').textContent);
   return {
-    sections: ['posts', 'series', 'about', 'borgdock'],
-    posts: baked.posts || [],
-    series: baked.series || [],
+    sections: ['posts', 'series', 'uses', 'lab', 'now', 'about', 'projects'],
+    files,
+    posts: Object.keys(files),
+    series: Object.keys(files).filter(name => files[name].startsWith('/series/')),
   };
 }
 
@@ -87,7 +88,9 @@ export function bootShell() {
     output.appendChild(el);
   };
 
+  let opener;
   const open = () => {
+    opener = document.activeElement;
     drawer.classList.add('open');
     drawer.setAttribute('aria-hidden', 'false');
     setTimeout(() => input.focus(), 50);
@@ -98,6 +101,7 @@ export function bootShell() {
     // Blur the input so global hotkeys (e.g. `\`) work again without first
     // requiring a click elsewhere to lose focus.
     input.blur();
+    opener?.focus();
   };
 
   const ctx = {
@@ -110,7 +114,7 @@ export function bootShell() {
         // destination page with the same scrollback as before navigation.
         try {
           sessionStorage.setItem('shell:reopen', '1');
-          sessionStorage.setItem('shell:output', output.innerHTML);
+          sessionStorage.setItem('shell:output', JSON.stringify([...output.children].slice(-100).map(line => line.textContent)));
         } catch { /* ignore */ }
         window.location.href = url;
       }
@@ -122,8 +126,7 @@ export function bootShell() {
       if (mode === 'toggle' || !mode) {
         toggleBtn.click();
       } else {
-        // Theme button cycles auto → light → dark → auto. Click up to 3 times to
-        // land on the requested mode. If the cycle is ever extended, raise this.
+        // The cycle starts with the opposite of the system colour scheme.
         for (let i = 0; i < 3; i++) {
           const current = label?.textContent?.trim();
           if (current === mode) break;
@@ -180,16 +183,8 @@ export function bootShell() {
     }
   });
 
-  const cursor = document.querySelector('.hero .prompt .cursor');
-  if (cursor) {
-    cursor.style.cursor = 'pointer';
-    cursor.setAttribute('role', 'button');
-    cursor.setAttribute('aria-label', 'open shell');
-    cursor.setAttribute('tabindex', '0');
-    cursor.addEventListener('click', open);
-    cursor.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
-    });
+  for (const button of document.querySelectorAll('[data-shell]')) {
+    button.addEventListener('click', open);
   }
 
   // Global hotkey: backslash opens the shell from any page, except when
@@ -210,7 +205,7 @@ export function bootShell() {
       sessionStorage.removeItem('shell:reopen');
       const saved = sessionStorage.getItem('shell:output');
       if (saved) {
-        output.innerHTML = saved;
+        JSON.parse(saved).forEach(print);
         sessionStorage.removeItem('shell:output');
       }
     }
@@ -223,26 +218,4 @@ export function bootShell() {
   }
 }
 
-function runTypewriters(root = document) {
-  root.querySelectorAll('[data-typewriter]').forEach((el) => {
-    const text = el.getAttribute('data-typewriter');
-    el.removeAttribute('data-typewriter');
-    el.textContent = '';
-    let i = 0;
-    const step = () => {
-      el.textContent = text.slice(0, i);
-      i++;
-      if (i <= text.length) setTimeout(step, 28);
-    };
-    setTimeout(step, 1200);
-  });
-}
-
-if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => { bootShell(); runTypewriters(); });
-  } else {
-    bootShell();
-    runTypewriters();
-  }
-}
+bootShell();

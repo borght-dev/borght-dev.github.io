@@ -1,0 +1,30 @@
+glyphkin:
+  label: Glyphkin display
+  caption: Screens from the ESP32 display
+  steps:
+    - { name: Idle, title: A quiet desk, image: face.png, body: "When no agent needs me, the display goes back to a pixel face." }
+    - { name: Agents, title: Session status, image: agents.png, body: "I can see which sessions are still running and which ones are waiting for an answer." }
+    - { name: Usage, title: Account usage, image: usage.png, body: "The bars show how much of each account’s allowance I’ve used and when it resets." }
+phone:
+  label: Follow the connection
+  caption: Phone → private network → Mac mini → session
+  steps:
+    - { name: Phone, title: Termius, body: "I open the saved connection on my phone. The keyboard toolbar gives me Ctrl, Esc and the arrow keys." }
+    - { name: Network, title: Tailscale, body: "My phone can reach my Mac mini over their private network, even when I’m away from home." }
+    - { name: Mac mini, title: SSH, body: "The terminal connects to the Mac. That’s where my repositories and tools live." }
+    - { name: Session, title: tmux, body: "I attach to the same session and pick up where I left off. Claude Code keeps running when I lock the phone." }
+borgdock:
+  label: Sample pull requests
+  caption: Sample pull requests · No live repository
+  steps:
+    - { name: "#412 ✓", title: "Fix cursor scaling", body: "CI passed and the reviewer approved the change. Ready to merge." }
+    - { name: "#418 …", title: "Add role filters", body: "All checks passed. A reviewer still needs to approve this change." }
+    - { name: "#421 ×", title: "Refactor hooks", body: "Two tests failed. I’d open the run and check the failing assertions before asking for review." }
+review:
+  label: Follow a change
+  caption: Example workflow · Select a step to inspect it
+  steps:
+    - { name: Branch, title: Reproduce the issue, body: "I give the agent a worktree and a failing example. Here, a saved filter disappears when the page reloads." }
+    - { name: Code, title: Save the filter, body: "The agent adds a test that reloads the page, changes how the filter is saved and runs the test again." }
+    - { name: CI, title: Test the pull request, body: "The pipeline builds the branch, deploys to staging and runs the integration and browser tests." }
+    - { name: Review, title: Check the result, body: "I read the diff, try the filter on staging and decide whether the change is ready." }

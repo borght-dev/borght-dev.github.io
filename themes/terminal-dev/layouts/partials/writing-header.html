@@ -1,0 +1,13 @@
+<header class="page-heading">
+  <span class="prompt">$ ls ~/blog</span>
+  <h1>Writing<em>.</em></h1>
+  <nav class="tabs" aria-label="Writing">
+    <a href="/posts/" {{ if eq .Section "posts" }}aria-current="page"{{ end }}>Latest</a>
+    <a href="/series/" {{ if eq .Section "series" }}aria-current="page"{{ end }}>Series</a>
+    {{ if or (eq .Section "notes") (where (site.GetPage "/notes").RegularPages "Draft" false) }}
+      <a href="/notes/" {{ if eq .Section "notes" }}aria-current="page"{{ end }}>Notes</a>
+    {{ end }}
+    {{ if eq .Section "posts" }}<button data-saved hidden>Saved</button>{{ end }}
+    {{ with .OutputFormats.Get "RSS" }}<a class="rss" href="{{ .RelPermalink }}">RSS ↗</a>{{ end }}
+  </nav>
+</header>

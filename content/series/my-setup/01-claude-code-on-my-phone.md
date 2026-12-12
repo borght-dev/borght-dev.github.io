@@ -9,7 +9,7 @@ teaser: "I used a terminal on my phone and a Mac mini at home. If I lost the con
 summary: How I ran Claude Code from my phone using Tailscale, Termius, and tmux on my Mac mini.
 ---
 
-> **December 2026 update.** I now use [T3 Code and BorgDock Review on my phone](/uses/). Here’s how I did it in May.
+> **December 2026 update.** I now use [T3 Code](https://t3.codes/) and BorgDock Review on my phone. [Here’s my current setup.](/uses/)
 
 For a few months I'd been running Claude Code from my phone via [Happy](https://happy.engineering/), a mobile client that wraps CC over an MCP relay. It mostly worked, until it didn't.
 

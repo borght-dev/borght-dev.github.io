@@ -49,7 +49,7 @@ stack:
   - { group: "Frontend", tools: "TypeScript, React, Playwright" }
   - { group: "Infrastructure", tools: "Azure, Kubernetes" }
   - { group: "Side projects", tools: "Tauri, Rust, C++, SwiftUI, ESP32" }
-  - { group: "Development tools", tools: "T3 Code, Claude Code, Codex" }
+  - { group: "Development tools", tools: "[T3 Code](https://t3.codes/), Claude Code, Codex" }
 certifications:
   - { name: "Professional Scrum Master II", date: "2024-09-02", short: "PSM II" }
   - { name: "Professional Scrum Master I", date: "2024-02-12", short: "PSM I" }

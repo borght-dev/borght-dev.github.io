@@ -5,9 +5,9 @@ lastmod: 2026-12-12
 aliases: ["/setup/"]
 ---
 
-At Gomocha I lead the rebuild of our field service platform, FSP Horizon. I rarely run it locally these days. I usually review the screenshots, recordings, or test results that Claude or Codex posts on the pull request or in **T3 Code**.
+At Gomocha I lead the rebuild of our field service platform, FSP Horizon. I rarely run it locally these days. I usually review the screenshots, recordings, or test results that Claude or Codex posts on the pull request or in [T3 Code](https://t3.codes/).
 
-I use T3 Code on my desktop and my phone. Each task gets its own thread and Git worktree, so Claude Code and Codex can work in parallel on the same repo.
+I use it on my desktop and my phone. Each task gets its own thread and Git worktree, so Claude Code and Codex can work in parallel on the same repo.
 
 ## Reviewing pull requests on my phone
 

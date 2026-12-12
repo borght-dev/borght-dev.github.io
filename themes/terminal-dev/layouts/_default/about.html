@@ -32,7 +32,7 @@
   <section>
     <div class="section-title"><h2>My stack</h2><a href="/uses/">My setup →</a></div>
     {{ range .Params.stack }}
-      <div class="now-row"><h3>{{ .group }}</h3><p>{{ .tools }}</p></div>
+      <div class="now-row"><h3>{{ .group }}</h3><p>{{ .tools | markdownify }}</p></div>
     {{ end }}
     <h3>Certifications</h3>
     {{ range .Params.certifications }}<p>{{ .name }} · {{ .date }}</p>{{ end }}
